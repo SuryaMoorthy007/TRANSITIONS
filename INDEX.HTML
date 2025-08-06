@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3D Flip Card — HTML & CSS</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Link stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="cards">
+      <!-- Article is semantic for standalone content like a card/project -->
+      <article class="card" tabindex="0" aria-label="Project card: flip to learn more">
+        <!-- The inner wrapper preserves 3D children and is rotated -->
+        <div class="card__inner">
+          <!-- FRONT -->
+          <div class="card__face card__face--front">
+            <figure class="card__media">
+              <!-- Replaced with a real Unsplash image -->
+              <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=80" 
+                   alt="A laptop on a desk with code on screen">
+            </figure>
+            <div class="card__body">
+              <h3 class="card__title">Interactive 3D Flip Card</h3>
+              <p class="card__tagline">Hover to flip — built with HTML &amp; CSS only.</p>
+            </div>
+          </div>
+
+          <!-- BACK -->
+          <div class="card__face card__face--back">
+            <div class="card__body">
+              <h3 class="card__title">About This Card</h3>
+              <p class="card__desc">
+                This card demonstrates a horizontal 3D flip using <code>transform: rotateY(180deg)</code>,
+                <code>transform-style</code>, and smooth <code>transition</code>.
+              </p>
+              <ul class="card__list">
+                <li>RotateY: 180° on hover</li>
+                <li>Preserve 3D space</li>
+                <li>Backface visibility hidden</li>
+              </ul>
+              <a class="btn" href="#" role="button">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

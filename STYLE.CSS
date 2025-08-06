@@ -1,0 +1,187 @@
+/* style.css
+   Clean, commented CSS for the 3D flip card.
+   Uses transform, transition, transform-style, perspective, backface-visibility.
+*/
+
+/* Basic page setup */
+:root{
+  --card-w: 360px;
+  --card-h: 500px;
+  --radius: 12px;
+  --shadow: 0 8px 20px rgba(18, 22, 30, 0.12);
+  --accent: #4f46e5; /* indigo-ish */
+  --muted: #6b7280;
+  --bg: #f6f8fb;
+  --front-bg: #ffffff;
+  --back-bg: #0f172a; /* dark back */
+  --back-text: #e6eef8;
+  --transition: 0.6s ease;
+}
+
+* { box-sizing: border-box; }
+html,body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg), #eef2ff);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color: #0f172a;
+}
+
+/* Centering page content */
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 3rem;
+}
+
+/* Cards container - could hold multiple cards */
+.cards {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+/* === CARD (container with perspective) === */
+.card {
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 1200px; /* creates the depth for the 3D transform */
+  outline: none; /* we will add focus styles to inner element */
+}
+
+/* inner element that performs rotation; preserve-3d so faces keep 3D context */
+.card__inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d; /* keep children in 3D space */
+  transition: transform var(--transition);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+/* Flip on hover or when card is focused (keyboard accessible) */
+.card:hover .card__inner,
+.card:focus .card__inner,
+.card:focus-within .card__inner {
+  transform: rotateY(180deg);
+}
+
+/* Each face */
+.card__face {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0; */
+  border-radius: var(--radius);
+  backface-visibility: hidden; /* hides the backside when rotated away */
+  -webkit-backface-visibility: hidden; /* Safari */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* FRONT styling */
+.card__face--front {
+  background: var(--front-bg);
+}
+
+/* MEDIA (image) on front */
+.card__media {
+  margin: 0;
+  height: 55%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef2ff, #dbeafe);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center;
+}
+
+/* Body inside faces */
+.card__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Titles & text */
+.card__title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.card__tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* BACK styling (rotated 180 so it reads when card is flipped) */
+.card__face--back {
+  background: linear-gradient(180deg, var(--back-bg), #071033);
+  color: var(--back-text);
+  transform: rotateY(180deg); /* pre-rotate so it faces front when the inner rotates */
+  padding: 1.25rem;
+  justify-content: center;
+}
+
+/* Back content */
+.card__desc {
+  margin: 0 0 0.6rem 0;
+  color: rgba(230,238,248,0.95);
+  line-height: 1.4;
+}
+
+.card__list {
+  margin: 0 0 1rem 1.15rem;
+  color: rgba(230,238,248,0.9);
+  font-size: 0.95rem;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  background: linear-gradient(90deg, rgba(79,70,229,0.95), rgba(99,102,241,0.95));
+  color: white;
+  box-shadow: 0 6px 18px rgba(79,70,229,0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* Button hover/focus states */
+.btn:hover,
+.btn:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(79,70,229,0.18);
+}
+
+/* Focus visible for accessibility (keyboard users) */
+.card:focus {
+  outline: none;
+}
+
+.card:focus .card__inner {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  transform: rotateY(180deg);
+}
+
+/* Small responsive tweak */
+@media (max-width: 420px) {
+  :root { --card-w: 320px; --card-h: 460px; }
+}
